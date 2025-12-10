@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Filament\Resources\Members\Tables;
+
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Filament\Tables\Filters\SelectFilter;
+
+class MembersTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('name')
+                    ->label('الاسم')
+                    ->searchable()
+                    ->sortable(),
+                    
+                TextColumn::make('phone')
+                    ->label('رقم الهاتف')
+                    ->searchable()
+                    ->copyable(),
+                    
+                // TextColumn::make('email')
+                //     ->label('البريد الإلكتروني')
+                //     ->searchable()
+                //     ->toggleable(),
+                    
+                TextColumn::make('age')
+                    ->label('العمر')
+                    ->numeric()
+                    ->sortable()
+                    ->toggleable(),
+                    
+                TextColumn::make('gender')
+                    ->label('الجنس')
+                    ->badge(),
+                    
+                TextColumn::make('created_at')
+                    ->label('تاريخ الإنشاء')
+                    ->dateTime('Y-m-d H:i')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                    
+                TextColumn::make('updated_at')
+                    ->label('تاريخ التحديث')
+                    ->dateTime('Y-m-d H:i')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                SelectFilter::make('gender')
+                    ->label('الجنس'),
+            ])
+            ->recordActions([
+                EditAction::make()
+                    ->label('تعديل'),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make()
+                        ->label('حذف المحدد'),
+                ]),
+            ]);
+    }
+}
